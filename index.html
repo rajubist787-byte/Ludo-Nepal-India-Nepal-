@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080716">
+  <title>Royal Ludo - Premier Skill Based Esports Platform</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #080716;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, #f5c542, #d97706);
+      border: 2px solid #fff3c4;
+      border-radius: 14px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 18px rgba(245, 197, 66, 0.35);
+    }
+
+    .logo-badge .dice {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .logo-text .top {
+      font-weight: 900;
+      font-size: 14px;
+      color: #7f1d1d;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-text .bottom {
+      font-weight: 800;
+      font-size: 9px;
+      background: #991b1b;
+      color: #ffffff;
+      padding: 1px 5px;
+      border-radius: 4px;
+      margin-top: 2px;
+      text-align: center;
+      letter-spacing: 0.8px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-drawer {
+      display: none;
+      background: #13112a;
+      border: 1px solid #28254f;
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-drawer a {
+      color: #e2e8f0;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .nav-drawer a:hover {
+      background: #1f1c44;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-desc {
+      color: #b4b7c9;
+      font-size: 15px;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #8f1d1d;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 25px rgba(143, 29, 29, 0.45);
+      cursor: pointer;
+    }
+
+    .btn-download:hover {
+      background: #a52424;
+    }
+
+    .btn-watch {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .play-circle {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #374151;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.14);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 16px;
+      margin-bottom: 26px;
+    }
+
+    .stat-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stat-num {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-arrow {
+      color: #2dd4bf;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+
+    .apk-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .phones-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .phone-frame {
+      border: 3px solid #e5e7eb;
+      border-bottom: none;
+      border-radius: 20px 20px 0 0;
+      padding: 12px 10px 22px;
+      color: #ffffff;
+      text-align: center;
+    }
+
+    .phone-left,
+    .phone-right {
+      width: 28%;
+      min-height: 118px;
+      background: linear-gradient(180deg, #7f1d1d, #2b0b0e);
+    }
+
+    .phone-center {
+      width: 44%;
+      min-height: 158px;
+      background: linear-gradient(180deg, #991b1b, #450a0a);
+      border-color: #ffffff;
+    }
+
+    .phone-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .coin-chip {
+      background: #f59e0b;
+      color: #450a0a;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .phone-center-emblem {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #fde68a;
+      margin: 14px 0 16px;
+    }
+
+    .phone-pill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mini-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 600;
+    }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 11px 8px;
+      border-radius: 10px;
+      background: #1b1938;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .social-btn.fb:hover { background: #1877f2; }
+    .social-btn.yt:hover { background: #dc2626; }
+    .social-btn.tg:hover { background: #0284c7; }
+
+    /* Custom Download Popup Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 18px;
+      padding: 22px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 14px;
+      color: #4b5563;
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .modal-cancel {
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      color: #374151;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .modal-ok {
+      padding: 11px 22px;
+      border-radius: 10px;
+      border: none;
+      background: #16a34a;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .modal-ok:hover {
+      background: #15803d;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <a href="#" class="brand">
+        <div class="logo-badge">
+          <span class="dice">🎲</span>
+          <div class="logo-text">
+            <span class="top">ROYAL</span>
+            <span class="bottom">LUDO</span>
+          </div>
+        </div>
+      </a>
+
+      <button class="menu-btn" id="menuToggle" aria-label="Open menu" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+
+    <nav class="nav-drawer" id="navDrawer">
+      <button type="button" onclick="openDownloadModal()" style="background:none;border:none;color:#e2e8f0;text-align:left;padding:10px 12px;border-radius:8px;font-size:14px;cursor:pointer;">
+        Download Royal Ludo APK (31 MB)
+      </button>
+      <a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook Page</a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube Channel</a>
+      <a href="https://t.me" target="_blank" rel="noopener">Telegram Channel</a>
+      <a href="https://wa.me/9779767301333" target="_blank" rel="noopener">WhatsApp Support (+977 9767301333)</a>
+    </nav>
+
+    <!-- Hero Headline & Description -->
+    <h1>Premier Skill Based Esports Platform</h1>
+
+    <p class="hero-desc">
+      Royal Ludo is a game of skill and an Esports tournament platform. New players receive
+      Rs. 10 welcome bonus, Rs. 5 daily bonus, and Rs. 5 per friend referral. Rewards distributed
+      are prize incentives for esports performance, not a return on gambling bets.
+    </p>
+
+    <!-- Download & Watch CTA Row -->
+    <div class="cta-row">
+      <button
+        type="button"
+        class="btn-download"
+        id="downloadApkBtn"
+        onclick="openDownloadModal()"
+      >
+        <span id="downloadBtnText">Download Now</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z" />
+        </svg>
+      </button>
+
+      <button class="btn-watch" id="watchGuideBtn" type="button">
+        <span class="play-circle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+        <span>Watch Now</span>
+      </button>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-top">
+          <span class="stat-num" id="installCount">384</span>
+          <span class="stat-arrow">↑</span>
+        </div>
+        <span class="stat-label">Total Install</span>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-top">
+          <span class="stat-num" id="downloadCount">392</span>
+          <span class="stat-arrow">↑</span>
+        </div>
+        <span class="stat-label">Total Download</span>
+      </div>
+
+      <div class="stat-item">
+        <div class="stat-top">
+          <span class="stat-num">318</span>
+          <span class="stat-arrow">↑</span>
+        </div>
+        <span class="stat-label">Active Users</span>
+      </div>
+    </div>
+
+    <!-- File Verification Info -->
+    <div class="apk-meta">
+      <span>File: <strong>royal_ludo.apk</strong></span>
+      <span>Size: <strong>31 MB</strong></span>
+      <span>Bonus: <strong>Rs. 10 + Rs. 5/Day</strong></span>
+    </div>
+
+    <!-- Bottom App Preview Mockups -->
+    <div class="phones-stage" aria-hidden="true">
+      <div class="phone-frame phone-left">
+        <div class="phone-bar">
+          <span>Winner</span>
+          <span class="coin-chip">Rs. 170</span>
+        </div>
+        <div class="phone-pill-row">
+          <div class="mini-badge">Online</div>
+          <div class="mini-badge">Friends</div>
+        </div>
+      </div>
+
+      <div class="phone-frame phone-center">
+        <div class="phone-bar">
+          <span>Royal Ludo</span>
+          <span class="coin-chip">Rs. 10 +</span>
+        </div>
+        <div class="phone-center-emblem">ROYAL<br />LUDO</div>
+        <div class="phone-pill-row">
+          <div class="mini-badge">Daily Rs. 5</div>
+          <div class="mini-badge">Refer Rs. 5</div>
+        </div>
+      </div>
+
+      <div class="phone-frame phone-right">
+        <div class="phone-bar">
+          <span>Two Players</span>
+          <span>1 vs 1</span>
+        </div>
+        <div class="phone-pill-row">
+          <div class="mini-badge">Classic</div>
+          <div class="mini-badge">Private</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Links -->
+    <div class="social-row">
+      <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-btn fb">Facebook</a>
+      <a href="https://www.youtube.com" target="_blank" rel="noopener" class="social-btn yt">YouTube</a>
+      <a href="https://t.me" target="_blank" rel="noopener" class="social-btn tg">Telegram</a>
+    </div>
+  </div>
+
+  <!-- Clear OK Popup Modal -->
+  <div class="modal-backdrop" id="downloadModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-title" id="modalTitle">Download Royal Ludo</div>
+      <p class="modal-text">
+        <strong>royal_ludo.apk</strong> (31 MB) डाउनलोड गर्न तलको <strong>OK</strong> बटन थिच्नुहोस्।
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="modal-cancel" onclick="closeDownloadModal()">Cancel</button>
+        <button type="button" class="modal-ok" onclick="confirmApkDownload()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ROYAL_LUDO_APK_URL = "https://github.com/rajubist787-byte/https-github.com-rajubist787-byte-Loyal-Ludo-India-Neoal-releases-new/releases/download/v1.0/royal_ludo.apk";
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navDrawer = document.getElementById("navDrawer");
+    const watchGuideBtn = document.getElementById("watchGuideBtn");
+    const downloadModal = document.getElementById("downloadModal");
+
+    if (menuToggle && navDrawer) {
+      menuToggle.addEventListener("click", () => {
+        navDrawer.classList.toggle("open");
+      });
+    }
+
+    if (watchGuideBtn) {
+      watchGuideBtn.addEventListener("click", () => {
+        alert("Royal Ludo guide video छिट्टै उपलब्ध हुनेछ!");
+      });
+    }
+
+    function openDownloadModal() {
+      if (downloadModal) downloadModal.classList.add("open");
+    }
+
+    function closeDownloadModal() {
+      if (downloadModal) downloadModal.classList.remove("open");
+    }
+
+    function confirmApkDownload() {
+      closeDownloadModal();
+
+      const btnText = document.getElementById("downloadBtnText");
+      const downloadCountEl = document.getElementById("downloadCount");
+
+      if (btnText) btnText.textContent = "Downloading...";
+
+      if (downloadCountEl) {
+        const current = parseInt(downloadCountEl.textContent, 10) || 392;
+        downloadCountEl.textContent = current + 1;
+      }
+
+      const a = document.createElement("a");
+      a.href = ROYAL_LUDO_APK_URL;
+      a.setAttribute("download", "royal_ludo.apk");
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+
+      setTimeout(() => {
+        if (btnText) btnText.textContent = "Download Now";
+      }, 3000);
+    }
+
+    if (downloadModal) {
+      downloadModal.addEventListener("click", (e) => {
+        if (e.target === downloadModal) closeDownloadModal();
+      });
+    }
+  </script>
+</body>
+</html>
